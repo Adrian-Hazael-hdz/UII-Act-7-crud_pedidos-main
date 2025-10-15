@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Pedido</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 400px; }
+        label { display: block; margin: 10px 0 5px; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; }
+        button { background-color: #007BFF; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Editar Pedido</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label>Usuario:</label>
+        <input type="text" name="usuario" value="{{ pedido.usuario }}" required>
+
+        <!-- La fecha de pedido no se edita directamente en el formulario, es auto_now_add -->
+
+        <label>Total:</label>
+        <input type="number" step="0.01" name="total" value="{{ pedido.total }}" required>
+
+        <label>Estado:</label>
+        <select name="estado">
+            <option value="Pendiente" {% if pedido.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="Procesando" {% if pedido.estado == 'Procesando' %}selected{% endif %}>Procesando</option>
+            <option value="Enviado" {% if pedido.estado == 'Enviado' %}selected{% endif %}>Enviado</option>
+            <option value="Entregado" {% if pedido.estado == 'Entregado' %}selected{% endif %}>Entregado</option>
+            <option value="Cancelado" {% if pedido.estado == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+        </select>
+
+        <label>Método de Pago:</label>
+        <select name="metodo_pago">
+            <option value="Tarjeta" {% if pedido.metodo_pago == 'Tarjeta' %}selected{% endif %}>Tarjeta de Crédito/Débito</option>
+            <option value="PayPal" {% if pedido.metodo_pago == 'PayPal' %}selected{% endif %}>PayPal</option>
+            <option value="Transferencia" {% if pedido.metodo_pago == 'Transferencia' %}selected{% endif %}>Transferencia Bancaria</option>
+            <option value="Efectivo" {% if pedido.metodo_pago == 'Efectivo' %}selected{% endif %}>Efectivo contra entrega</option>
+        </select>
+
+        <button type="submit">Actualizar</button>
+    </form>
+    <a href="/">Volver al listado</a>
+</body>
+</html>
